@@ -1,0 +1,32 @@
+@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --accent: #D97757;
+  --cream: #FBF6EF;
+  --ink: #2B2420;
+  --muted: #7A6E66;
+  --line: #E8DED3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.9; }
+a { color: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+nav a { margin-inline-start: 18px; text-decoration: none; color: var(--ink); }
+main { max-width: 860px; margin: 0 auto; padding: 24px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.hero img, .wide { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.wide { max-height: 320px; object-fit: cover; }
+h1 { font-size: 2rem; margin: 0 0 8px; }
+.button { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 20px; font: inherit; text-decoration: none; cursor: pointer; }
+.menu, .featured { list-style: none; padding: 0; }
+.menu li, .featured li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.price { color: var(--muted); }
+form { display: grid; gap: 12px; max-width: 420px; }
+label { display: grid; gap: 4px; }
+input, textarea { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+#done { background: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: 12px; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px; border-top: 1px solid var(--line); margin-top: 32px; }
+@media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
