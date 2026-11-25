@@ -1,5 +1,5 @@
-@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: Vazirmatn; src: url("../fonts/Vazirmatn-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Vazirmatn; src: url("../fonts/Vazirmatn-Bold.ttf"); font-weight: 700; }
 
 :root {
   --accent: #D97757;
