@@ -12,6 +12,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.9; }
 a { color: var(--accent); }
+.hours-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; background: var(--accent); color: var(--ink); font-size: 0.85rem; line-height: 1.6; padding: 6px 16px; text-align: center; }
+.hours-bar__status { font-weight: 700; }
+.hours-bar__status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; background: var(--ink); }
+.hours-bar__status[data-state="open"]::before { background: #1F6B3A; box-shadow: 0 0 0 2px var(--cream); }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 nav a { margin-inline-start: 18px; text-decoration: none; color: var(--ink); }
