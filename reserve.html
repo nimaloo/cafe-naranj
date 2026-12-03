@@ -28,6 +28,14 @@
       <label>تاریخ <input name="date" type="date" required></label>
       <label>ساعت <input name="time" type="time" required></label>
       <label>چند نفر؟ <input name="people" type="number" min="1" max="8" value="2" required></label>
+      <fieldset class="diet">
+        <legend>محدودیت غذایی (اختیاری)</legend>
+        <label><input type="checkbox" name="diet" value="گیاه‌خواری"> گیاه‌خواری</label>
+        <label><input type="checkbox" name="diet" value="بدون گلوتن"> بدون گلوتن</label>
+        <label><input type="checkbox" name="diet" value="حساسیت به آجیل"> حساسیت به آجیل</label>
+        <label><input type="checkbox" name="diet" value="سایر" id="diet-other"> سایر</label>
+        <label class="diet__other" id="diet-other-field" hidden>چی؟ <input name="diet_other" maxlength="60" placeholder="مثلاً بدون لاکتوز" pattern=".*\S.*" required disabled></label>
+      </fieldset>
       <label>توضیحات <textarea name="note" rows="3"></textarea></label>
       <button type="submit" class="button">ثبت رزرو</button>
     </form>
