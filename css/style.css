@@ -28,6 +28,14 @@ h1 { font-size: 2rem; margin: 0 0 8px; }
 .menu, .featured { list-style: none; padding: 0; }
 .menu li, .featured li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); }
 .price { color: var(--muted); }
+.menu li[hidden] { display: none; }
+.menu-filter { margin: 8px 0 4px; }
+.button--toggle { background: #fff; color: var(--ink); border: 1px solid var(--accent); }
+.button--toggle[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.button--toggle[aria-pressed="true"]::before { content: "✓ "; }
+.button--toggle[hidden] { display: none; }
+.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.menu__empty { color: var(--muted); margin: 8px 0; }
 form { display: grid; gap: 12px; max-width: 420px; }
 label { display: grid; gap: 4px; }
 input, textarea { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }

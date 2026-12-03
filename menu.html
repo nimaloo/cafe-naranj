@@ -6,6 +6,7 @@
   <title>منو | کافه نارنج</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/hours.js" defer></script>
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
   <div class="hours-bar" role="status">
@@ -22,7 +23,10 @@
   </header>
   <main>
     <h1>منو</h1>
-    <section>
+    <div class="menu-filter">
+      <button type="button" class="button button--toggle" id="caffeine-free" aria-pressed="false" hidden>بدون کافئین</button>
+    </div>
+    <section data-drinks>
       <h2>نوشیدنی‌های گرم</h2>
       <ul class="menu">
         <li><span>اسپرسو</span><span class="price">۳٫۵ دلار</span></li>
@@ -33,12 +37,12 @@
         <li><span>چای ماسالا</span><span class="price">۵ دلار</span></li>
       </ul>
     </section>
-    <section>
+    <section data-drinks>
       <h2>نوشیدنی‌های سرد</h2>
       <ul class="menu">
         <li><span>آیس لاته</span><span class="price">۵٫۵ دلار</span></li>
-        <li><span>لیموناد نارنج</span><span class="price">۵ دلار</span></li>
-        <li><span>شربت بهارنارنج</span><span class="price">۴٫۵ دلار</span></li>
+        <li data-caffeine-free><span>لیموناد نارنج</span><span class="price">۵ دلار</span></li>
+        <li data-caffeine-free><span>شربت بهارنارنج</span><span class="price">۴٫۵ دلار</span></li>
       </ul>
     </section>
     <section>
