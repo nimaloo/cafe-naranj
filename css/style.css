@@ -26,8 +26,9 @@ main { max-width: 860px; margin: 0 auto; padding: 24px; }
 h1 { font-size: 2rem; margin: 0 0 8px; }
 .button { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 20px; font: inherit; text-decoration: none; cursor: pointer; }
 .menu, .featured { list-style: none; padding: 0; }
-.menu li, .featured li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.price { color: var(--muted); }
+.menu li, .featured li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.price { color: var(--muted); white-space: nowrap; }
+.menu__desc { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
 .menu li[hidden] { display: none; }
 .menu-filter { margin: 8px 0 4px; }
 .button--toggle { background: #fff; color: var(--ink); border: 1px solid var(--accent); }
