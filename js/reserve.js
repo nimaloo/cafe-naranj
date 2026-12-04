@@ -7,6 +7,20 @@ const otherBox = document.getElementById('diet-other');
 const otherField = document.getElementById('diet-other-field');
 const otherInput = otherField.querySelector('input');
 const toFa = (s) => String(s).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const dateInput = form.elements.namedItem('date');
+
+// Today's date at the café (Vancouver time, like hours.js) as yyyy-mm-dd, the only format the date field's min accepts.
+const cafeToday = (now = new Date()) => {
+  const parts = {};
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now).forEach(({ type, value }) => { parts[type] = value; });
+  return `${parts.year}-${parts.month}-${parts.day}`;
+};
+
+// No reservations in the past: dates before min fail checkValidity() (rangeUnderflow).
+const setMinDate = () => { dateInput.min = cafeToday(); };
+setMinDate();
 
 // "سایر" opens a small text field. A closed field is disabled, so it is neither validated nor submitted.
 const syncOther = () => {
@@ -22,6 +36,7 @@ syncOther(); // the browser may restore a checked box after a reload
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  setMinDate(); // the page may have stayed open past midnight
   if (!form.checkValidity()) {
     form.reportValidity();
     return;
