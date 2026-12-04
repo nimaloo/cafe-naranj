@@ -1,6 +1,8 @@
 // Reservation form: checks the fields (including the optional dietary restrictions) and shows a confirmation. Nothing is sent or stored.
 const form = document.getElementById('reserve');
 const done = document.getElementById('done');
+const doneMessage = document.getElementById('done-message');
+const again = document.getElementById('again');
 const otherBox = document.getElementById('diet-other');
 const otherField = document.getElementById('diet-other-field');
 const otherInput = otherField.querySelector('input');
@@ -28,7 +30,17 @@ form.addEventListener('submit', (event) => {
   let message = `رزروت ثبت شد: ${data.get('name')}، ${toFa(data.get('people'))} نفر، ${toFa(data.get('date'))} ساعت ${toFa(data.get('time'))}.`;
   const diets = data.getAll('diet').map((d) => (d === 'سایر' ? data.get('diet_other').trim() : d));
   if (diets.length) message += ` محدودیت غذایی: ${diets.join('، ')}.`;
-  done.textContent = message;
+  doneMessage.textContent = message;
   done.hidden = false;
   form.hidden = true;
+  done.focus(); // the submit button just disappeared; keep focus (and screen readers) on the confirmation
+});
+
+// "یه رزرو دیگه": back to an empty form. reset() doesn't fire change events, so re-sync the "سایر" field by hand.
+again.addEventListener('click', () => {
+  form.reset();
+  syncOther();
+  done.hidden = true;
+  form.hidden = false;
+  form.elements.namedItem('name').focus();
 });

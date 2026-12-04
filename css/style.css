@@ -37,6 +37,7 @@ h1 { font-size: 2rem; margin: 0 0 8px; }
 .button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .menu__empty { color: var(--muted); margin: 8px 0; }
 form { display: grid; gap: 12px; max-width: 420px; }
+form[hidden] { display: none; }
 label { display: grid; gap: 4px; }
 input, textarea { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
 .diet { display: grid; gap: 4px; margin: 0; min-width: 0; padding: 8px 12px 12px; border: 1px solid var(--line); border-radius: 6px; }
@@ -46,6 +47,7 @@ input, textarea { font: inherit; padding: 6px 10px; border: 1px solid var(--line
 .diet__other { margin-inline-start: 26px; }
 .diet__other[hidden] { display: none; }
 .diet__other input { flex: 1; min-width: 0; max-width: 240px; }
-#done { background: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: 12px; }
+#done { background: #fff; border: 1px solid var(--accent); border-radius: 8px; padding: 12px; max-width: 420px; }
+#done p { margin: 0 0 12px; }
 footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px; border-top: 1px solid var(--line); margin-top: 32px; }
 @media (max-width: 640px) { .hero { grid-template-columns: 1fr; } }
